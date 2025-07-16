@@ -16,21 +16,21 @@ try:
 except ModuleNotFoundError:
     print("AI.py is not found.")
     pass
-
+#DO NOT CHANGE ANYTHING ABOVE THIS LINE
 class CamelUp:
     def __init__(self, camel_styles:dict[str, str], player_list:list[Player]):
         self.STYLES = camel_styles
-        self.board = None
-        self.players = None
+        self.board = Board(self.STYLES)
+        self.players = player_list
         pass
 
     def get_player_move(self, player:Player):
-        print(f"{player.name}-", end =" ")     
+        print(f"{player.name}-", end =" ")
         choice = "not_an_option"
         while choice.lower() not in ["b", "r", "a"]:
             choice = input("(B)et or (R)oll or (A)dvice? ").lower()
         return choice
-    
+
     def get_player_bet(self):
         available_tickets="Available bets: "
         for color in self.board.ticket_tents:
@@ -41,31 +41,40 @@ class CamelUp:
             else:
                 available_tickets += f"({color})"+self.STYLES[color]+"X"+Style.RESET_ALL+" "
         print(available_tickets)
-        
+
         ticket_color = "not_an_option"
         while ticket_color.lower() not in self.STYLES.keys() or len(self.board.ticket_tents[ticket_color])<=0:
             ticket_color = input("Which betting ticket would you like to take?\n").lower()
 
         return ticket_color.lower()
-    
+
     def play_leg(self):
         curr_player = 0
         while not self.board.is_leg_finished():
+            #getting current player from list of players
             player = self.players[curr_player]
             move = 'x'
             while move not in ['r', 'b']:
                 move = self.get_player_move(player)
                 match move:
                     case "r":
+                        # roll
+                        self.board.move_camel(self.board.roll_die())
+                        player.update_money(1)
                         pass
                     case "b":
+                        #bets
+
+                        player.add_bet(self.board.take_ticket(self.get_player_bet()))
+
                         pass
                     case "a":
                         print("AI is not implemented yet!")
                         print(self.ai)
-                       
+
             print(self)
-            curr_player = (curr_player + 1) % 2
+            #alternating player
+            curr_player = (curr_player + 1) % 2 #asking a different player
 
     def process_leg_payouts(self):
         """Process the payouts for the end of a leg, hich includes determing first and second place camels
@@ -75,7 +84,19 @@ class CamelUp:
         Returns:
             tuple: a tuple of the form (first:str, second:str)
         """
-        pass
+        first, second = self.board.get_rankings()
+
+        for player in self.players:
+            for bet in player.bets:
+                if bet[0] == first:
+                    player.update_money(bet[1])
+                elif bet[0] == second:
+                    player.update_money(1)
+                else:
+                    player.update_money(-1)
+
+        return (first, second)
+
 
     def __str__(self):
         game_str = str(self.board)
@@ -103,3 +124,4 @@ if __name__ == "__main__":
 
     for player in game.players:
         print(f"{player.name} ended the leg with {player.money} coins.")
+layer.name} ended the leg with {player.money} coins.")
