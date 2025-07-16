@@ -124,4 +124,3 @@ if __name__ == "__main__":
 
     for player in game.players:
         print(f"{player.name} ended the leg with {player.money} coins.")
-layer.name} ended the leg with {player.money} coins.")
