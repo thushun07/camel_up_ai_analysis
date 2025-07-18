@@ -74,7 +74,61 @@ class AI:
                     ...
                 }
         '''
-        pass
+            #dictionary has a string and a tuple inside: [str, tuple[float, float]
+
+        #1) Precalculate all possible dice sequences for the dice currently in the pyramid (get_all_roll_sequences())
+        #2 iterate through the sequence, get a deepcopy of the current track with their locations and use move_camel() and get get_rankings
+        #3)how to keep track of the camel counts?
+
+        #4
+
+        #find the probability for all camels and return the probability for all camels and their probability of coming in first or second place
+
+        all_sequences = self.get_all_roll_sequences()
+        camel_prob = {"r": (0,0), "b": (0,0), "g": (0,0), "y": (0,0), "p": (0,0)}
+        num_seq = len(all_sequences)
+        first_place = []
+        second_place = []
+
+        for item in all_sequences:
+            original_copy = copy.deepcopy(self.board.track)
+            for i in range(len(item)):
+                first, second = "", ""
+                self.board.move_camel(item[i])
+                # print("hi")
+                # print(item[i])
+
+            first, second = self.board.get_rankings()
+            first_place.append(first)
+            # print("meow")
+            # print(first_place)
+            second_place.append(second)
+            # print("bark")
+            # print(second_place)
+
+            self.board.track = original_copy
+
+            #for First
+            # for key in camel_prob:
+            #     if key == first:
+            #         first_place.append(key)
+            #     f key == second:
+            #         second_place.append(key)
+
+
+            for color in camel_prob:
+                firstCounter = first_place.count(color)
+                secondCounter = second_place.count(color)
+
+                camel_prob[color] = ((firstCounter/num_seq), (secondCounter/num_seq))
+
+        return camel_prob
+
+        #if color is in first place:
+            #camel_prob[color] = increase by one
+
+        #if color is in second place:
+            #camel_prob[color] = increase by one
 
     def run_experimental_analysis(self, trials:int) -> dict[str, tuple[float, float]]:
         '''Conducts an experimental analysis (ie. a random simulation) of the probability that each camel
@@ -189,6 +243,7 @@ if __name__ == "__main__":
     for _ in range(3):
         rolled_die=game_board.roll_die()
         game_board.move_camel(rolled_die)
+
     print(game_board)
     print(ai)
     print(game_board) #game state hasn't changed
