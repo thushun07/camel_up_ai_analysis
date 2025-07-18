@@ -155,7 +155,39 @@ class AI:
                     ...
                 }
         '''
-        pass
+
+        #generate a die sequence by using a for loop for the amount of camels in play
+        camel_p = {"r": (0,0), "b": (0,0), "g": (0,0), "y": (0,0), "p": (0,0)}
+        first_place = []
+        second_place = []
+        first, second = "", ""
+
+
+        for i in range(trials): #for the number of given trials, find the probability that each camel will win first or second
+            original_copy = copy.deepcopy(self.board.track) #make a copy of the track to reset the track later
+            original_dice = copy.deepcopy(self.board.pyramid.remaining_dice)
+            original_tents = copy.deepcopy(self.board.dice_tents)
+
+            for j in range(len(original_dice)):         #generate a die sequence by using a for loop for the amount of dice in play
+                moved_die = self.board.roll_die() #moves the camels according to the die sequence
+                self.board.move_camel(moved_die)
+
+            first, second = self.board.get_rankings() #gets a ranking for each trial
+
+            first_place.append(first)
+            second_place.append(second) #appends to list LOL
+
+            self.board.track = original_copy #resets after each trial
+            self.board.pyramid.remaining_dice = original_dice
+            self.board.dice_tents = original_tents
+
+        for color in camel_p:
+            firstCounter = first_place.count(color)
+            secondCounter = second_place.count(color)
+
+            camel_p[color] = ((firstCounter/trials), (secondCounter/trials))
+
+        return camel_p
 
     def get_ticket_EV(self, ticket_value:int, prob_first:float, prob_second:float)->float:
         '''Caclulates the Expected Value of a ticket
@@ -168,7 +200,10 @@ class AI:
             Return:
                 float: The expected value of the ticket
         '''
-        pass
+
+        prob_other = 1.0 - prob_first - prob_second
+        ticket_ev = (ticket_value * prob_first) + (1 * prob_second) + (-1 * prob_other)
+        return ticket_ev
 
     def run_analysis(self, trials:int)-> tuple[dict[str, tuple[float, float]], dict[str, tuple[float, float]]]:
         '''Conducts both an enumerative and experimental analysis based on the current board state
@@ -194,7 +229,7 @@ class AI:
                     ...
                 }
         '''
-        pass
+        
 
     def __str__(self) -> str:
         enum, exper = self.run_analysis(5000)
@@ -240,7 +275,7 @@ if __name__ == "__main__":
     game_board = Board(STYLES)
     ai = AI(game_board)
     print(game_board)
-    for _ in range(3):
+    for _ in range(0):
         rolled_die=game_board.roll_die()
         game_board.move_camel(rolled_die)
 

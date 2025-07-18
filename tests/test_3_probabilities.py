@@ -8,11 +8,11 @@ sys.path.append(parent_dir)
 
 AI = None
 if not AI:
-    from AI import AI as AI 
+    from AI import AI as AI
 
 Board = None
 if not Board:
-    from Board import Board as Board 
+    from Board import Board as Board
 
 class Test_AI_probabilites(unittest.TestCase):
     def setUp(self):
@@ -26,7 +26,7 @@ class Test_AI_probabilites(unittest.TestCase):
         }
         self.board = Board(self.camel_styles)
         self.AI = AI(self.board)
-    
+
     def test_0(self):
         """run_enumerative_leg_analysis, run_experimental_leg_analysis - Data Types"""
         actual = self.AI.run_enumerative_analysis()
@@ -47,7 +47,7 @@ class Test_AI_probabilites(unittest.TestCase):
             self.assertTrue(len(value)==2, "run_experimental_leg_analysis should return a dict with tuple values that have 2 elements")
             self.assertIsInstance(value[0], float, "run_experimental_leg_analysis should return a dict with tuple values having first element float")
             self.assertIsInstance(value[1], float, "run_experimental_leg_analysis should return a dict with tuple values having first element float")
-    
+
     def test_1(self):
         """run_enumerative_analysis-- All 1st place probs add to ~1, all 2nd place probs add to ~1"""
         colors = list(self.board.STYLES.keys())
@@ -62,7 +62,7 @@ class Test_AI_probabilites(unittest.TestCase):
                 sum2+=probs[1]
             self.assertTrue(abs(1-sum1) <= 0.1, "The sum of all first place probabilites should be approximately 1")
             self.assertTrue(abs(1-sum2) <= 0.1, "The sum of all first place probabilites should be approximately 1")
-    
+
     def test_2(self):
         """run_enumerative_analysis-- clear 1st, 2nd, 1 roll left"""
         track = [[] for i in range(self.board.TRACK_LENGTH)]
@@ -81,7 +81,7 @@ class Test_AI_probabilites(unittest.TestCase):
             'y':(0.0,1.0),
             'p':(0.0,0.0)
         }
-        
+
         self.assertEqual(actual, expected, f"Actual probablities: {actual} Expected probabilites: {expected}")
 
     def test_3(self):
@@ -104,7 +104,7 @@ class Test_AI_probabilites(unittest.TestCase):
         for key in actual.keys():
             self.assertTrue(abs(actual[key][0] - expected[key][0])<=0.1, f"Actual probablities: {actual} Expected probabilites: {expected}")
             self.assertTrue(abs(actual[key][1] - expected[key][1])<=0.1, f"Actual probablities: {actual} Expected probabilites: {expected}")
-    
+
     def test_4(self):
         """run_enumerative_analysis-- camels in mixed positions, 3 rolls left"""
         track = [[] for i in range(self.board.TRACK_LENGTH)]
@@ -142,7 +142,7 @@ class Test_AI_probabilites(unittest.TestCase):
                 sum2+=probs[1]
             self.assertTrue(abs(1-sum1) <= 0.15, "The sum of all first place probabilites should be approximately 1")
             self.assertTrue(abs(1-sum2) <= 0.15, "The sum of all first place probabilites should be approximately 1")
-    
+
     def test_6(self):
         """run_experimental_analysis-- clear 1st, 2nd, 1 roll left"""
         track = [[] for i in range(self.board.TRACK_LENGTH)]
@@ -161,9 +161,9 @@ class Test_AI_probabilites(unittest.TestCase):
             'y':(0.0,1.0),
             'p':(0.0,0.0)
         }
-        
+
         self.assertEqual(actual, expected, f"Expected probabilites: {expected}")
-   
+
 
     def test_7(self):
         """run_experimental_analysis-- all stacked, 4 rolls left"""
@@ -185,7 +185,7 @@ class Test_AI_probabilites(unittest.TestCase):
         for key in actual.keys():
             self.assertTrue(abs(actual[key][0] - expected[key][0])<=0.1, f"Actual probablities: {actual} Expected probabilites: {expected}")
             self.assertTrue(abs(actual[key][1] - expected[key][1])<=0.1, f"Actual probablities: {actual} Expected probabilites: {expected}")
-    
+
 
     def test_8(self):
         """run_experimental_analysis-- camels in mixed positions, 1, 2, 3, 4, 5 rolls left"""
@@ -209,7 +209,7 @@ class Test_AI_probabilites(unittest.TestCase):
         for key in actual.keys():
             self.assertTrue(abs(actual[key][0] - expected[key][0])<=0.1, f"Actual probablities: {actual} Expected probabilites: {expected}")
             self.assertTrue(abs(actual[key][1] - expected[key][1])<=0.1, f"Actual probablities: {actual} Expected probabilites: {expected}")
-   
+
 
 
 if __name__ == "__main__":

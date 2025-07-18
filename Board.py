@@ -66,6 +66,7 @@ class Board:
         color = die[0]
         steps = die[1] #tells us how many steps the camel needs to move and what color
         new_pos = 0
+        camel_stack = []
 
         for i in range(0, len(self.track)):
 
